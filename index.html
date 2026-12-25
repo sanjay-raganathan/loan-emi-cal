@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate your monthly loan EMI, total interest and repayment amount.">
+  <title>Loan & EMI Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="FinCalc home"><span class="brand-icon">₹</span> FinCalc</a>
+    <span class="top-note">Smart loan planning</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">PLAN YOUR FINANCES</p>
+      <h1>Loan & EMI Calculator</h1>
+      <p class="subtitle">Understand your monthly payments before you commit to a loan.</p>
+    </section>
+
+    <section class="calculator-grid">
+      <div class="panel input-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">YOUR LOAN DETAILS</p><h2>Calculate your EMI</h2></div>
+          <span class="heading-icon">⌁</span>
+        </div>
+
+        <form id="emiForm" novalidate>
+          <div class="field">
+            <label for="loanAmount">Loan amount <span>(₹)</span></label>
+            <div class="input-wrap"><span class="prefix">₹</span><input id="loanAmount" type="number" min="1" step="1000" value="500000" required></div>
+            <input id="amountRange" class="range" type="range" min="10000" max="10000000" step="10000" value="500000" aria-label="Loan amount slider">
+            <div class="range-labels"><span>₹10,000</span><span>₹1 Crore</span></div>
+          </div>
+
+          <div class="field">
+            <label for="interestRate">Annual interest rate <span>(%)</span></label>
+            <div class="input-wrap"><input id="interestRate" type="number" min="0" max="50" step="0.1" value="10" required><span class="suffix">%</span></div>
+            <input id="rateRange" class="range" type="range" min="0" max="30" step="0.1" value="10" aria-label="Interest rate slider">
+            <div class="range-labels"><span>0%</span><span>30%</span></div>
+          </div>
+
+          <div class="field">
+            <label for="tenure">Loan tenure</label>
+            <div class="tenure-row">
+              <div class="input-wrap"><input id="tenure" type="number" min="1" max="30" step="1" value="5" required><span class="suffix">years</span></div>
+              <div class="tenure-hint"> <strong id="monthsHint">60</strong> monthly payments</div>
+            </div>
+            <input id="tenureRange" class="range" type="range" min="1" max="30" step="1" value="5" aria-label="Loan tenure slider">
+            <div class="range-labels"><span>1 year</span><span>30 years</span></div>
+          </div>
+
+          <div id="errorMessage" class="error" role="alert" aria-live="polite"></div>
+          <div class="button-row">
+            <button class="primary-btn" type="submit">Calculate EMI <span>→</span></button>
+            <button class="reset-btn" type="button" id="resetBtn">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="result-top"><div><p class="eyebrow light">YOUR MONTHLY PAYMENT</p><h2>Estimated EMI</h2></div><span class="result-icon">₹</span></div>
+        <p class="emi-value" id="emiResult">₹10,623.52</p>
+        <p class="result-caption">per month for <span id="resultMonths">60</span> months</p>
+        <div class="result-divider"></div>
+        <div class="summary-row"><span>Loan principal</span><strong id="principalResult">₹5,00,000.00</strong></div>
+        <div class="summary-row"><span>Total interest</span><strong id="interestResult">₹1,37,411.20</strong></div>
+        <div class="summary-row total-row"><span>Total repayment</span><strong id="totalResult">₹6,37,411.20</strong></div>
+        <div class="chart-section">
+          <div class="chart-heading"><h3>Payment breakdown</h3><span>Principal vs interest</span></div>
+          <div class="donut-wrap"><div class="donut" id="donut"><div class="donut-center"><strong id="principalPercent">78.4%</strong><span>Principal</span></div></div></div>
+          <div class="legend"><span><i class="dot principal-dot"></i>Principal <strong id="principalLegend">78.4%</strong></span><span><i class="dot interest-dot"></i>Interest <strong id="interestLegend">21.6%</strong></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article class="info-card"><span class="info-icon">01</span><h3>Enter loan details</h3><p>Provide the amount you want to borrow, the annual interest rate and repayment tenure.</p></article>
+      <article class="info-card"><span class="info-icon">02</span><h3>Calculate your EMI</h3><p>Our calculator applies the standard EMI formula to estimate your monthly instalment.</p></article>
+      <article class="info-card"><span class="info-icon">03</span><h3>Plan with clarity</h3><p>Review the interest and total repayment to make a more informed borrowing decision.</p></article>
+    </section>
+    <p class="disclaimer">Note: This calculator provides an estimate for planning purposes. Actual EMI may vary based on lender terms, fees, taxes and rounding.</p>
+  </main>
+  <footer><span>© 2026 FinCalc · Loan & EMI Calculator</span><span>Built with HTML, CSS & JavaScript</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
